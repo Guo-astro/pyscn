@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../../assets/icon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -65,7 +65,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -74,7 +74,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-HXRTV60KJ8"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-HXRTV60KJ8",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-HXRTV60KJ8",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-HXRTV60KJ8"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-HXRTV60KJ8",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-HXRTV60KJ8",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -4275,34 +4275,16 @@ windows, so a nested window is counted once instead of twice.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>max_memory_mb</code></td>
-<td>int</td>
-<td><code>100</code></td>
-<td>Memory cap (MB). <code>0</code> = no limit.</td>
-</tr>
-<tr>
-<td><code>batch_size</code></td>
-<td>int</td>
-<td><code>100</code></td>
-<td>Files per batch.</td>
-</tr>
-<tr>
-<td><code>enable_batching</code></td>
-<td>bool</td>
-<td><code>true</code></td>
-<td>Process in batches.</td>
-</tr>
-<tr>
 <td><code>max_goroutines</code></td>
 <td>int</td>
-<td><code>4</code></td>
-<td>Concurrent workers.</td>
+<td><code>0</code></td>
+<td>Workers for pair comparison. <code>0</code> = all CPUs.</td>
 </tr>
 <tr>
 <td><code>timeout_seconds</code></td>
 <td>int</td>
-<td><code>300</code></td>
-<td>Per-analysis timeout.</td>
+<td><code>0</code></td>
+<td>Time limit for clone analysis, in seconds. <code>0</code> = no limit.</td>
 </tr>
 </tbody>
 </table>
@@ -4333,7 +4315,7 @@ windows, so a nested window is counted once instead of twice.</p>
 <td><code>max_results</code></td>
 <td>int</td>
 <td><code>10000</code></td>
-<td>Maximum pairs to report. <code>0</code> = no limit.</td>
+<td>Maximum pairs and groups to list. The totals still count all of them. <code>0</code> = no limit. Detection keeps only the 10,000 most similar pairs, so the lists and totals never go above that.</td>
 </tr>
 <tr>
 <td><code>show_details</code></td>
